@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎉</title>
+
+<style>
+
+body {
+    
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fad0c4, #ffdde1);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+    overflow-x: hidden;
+}
+
+.shooting-star {
+    position: fixed;
+    width: 3px;
+    height: 3px;
+    background: white;
+    box-shadow: 0 0 10px white, 0 0 20px white;
+
+    animation: curveShoot 1.2s ease-out forwards;
+}
+
+@keyframes curveShoot {
+    0% {
+        transform: translate(0,0);
+        opacity: 1;
+    }
+    50% {
+        transform: translate(150px, 100px);
+    }
+    100% {
+        transform: translate(300px, 200px);
+        opacity: 0;
+    }
+}
+
+.glowName {
+    font-size: 32px;
+    color: #ff4da6;
+    text-shadow: 0 0 10px #ff4da6, 0 0 20px #ff4da6;
+
+    animation: glowPulse 2s infinite alternate;
+}
+
+@keyframes glowPulse {
+    from {
+        text-shadow: 0 0 10px #ff4da6;
+    }
+    to {
+        text-shadow: 0 0 30px #ff0066, 0 0 60px #ff0066;
+    }
+}
+
+@keyframes shoot {
+    0% {
+        transform: translate(0,0);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(300px, 300px);
+        opacity: 0;
+    }
+}
+
+.stars {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    opacity: 0.8;
+}
+
+
+@keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* PAGES */
+.page { display:none; padding:100px 20px; }
+.active { display:block; }
+
+/* BUTTON */
+button {
+    padding:15px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    background: linear-gradient(45deg, #ff4081, #ff6a88);
+    color:white;
+    margin-top:30px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.beat {
+    animation: beatPulse 1s infinite;
+}
+
+@keyframes beatPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.glowName {
+    color: #ff0066;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 10px #ff4da6, 0 0 20px #ff4da6;
+    }
+    to {
+        text-shadow: 0 0 20px #ff0066, 0 0 40px #ff0066;
+    }
+}
+@media (max-width: 600px) {
+
+    h1 {
+        font-size: 24px;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+
+    p {
+        font-size: 14px;
+        padding: 0 10px;
+    }
+
+    button {
+        width: 90%;
+        font-size: 16px;
+    }
+
+    .cake {
+        font-size: 70px;
+    }
+
+    .photo {
+        width: 90px;
+    }
+}
+
+/* PHOTO POPPING */
+/* CINEMATIC PHOTO */
+.photo {
+    position: fixed;
+    width: 140px;
+    border-radius: 20px;
+
+    box-shadow: 0 0 20px rgba(255, 105, 180, 0.8); /* glow */
+    
+    animation: cinematicPop 1s ease-out forwards;
+}
+
+/* animation */
+@keyframes cinematicPop {
+    0% {
+        transform: scale(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    40% {
+        transform: scale(1.2) rotate(8deg);
+        opacity: 1;
+    }
+
+    70% {
+        transform: scale(1) rotate(-5deg);
+    }
+
+    100% {
+        transform: scale(1) rotate(0deg) translateY(-50px);
+        opacity: 0.95;
+    }
+}
+
+@keyframes popPhoto {
+    0% {transform: scale(0) rotate(0deg); opacity:0;}
+    50% {transform: scale(1.2) rotate(10deg);}
+    100% {transform: scale(1) rotate(0deg); opacity:1;}
+}
+
+.photo:hover {
+    transform: scale(1.2) rotate(0deg);
+    z-index: 1000;
+}
+
+/* BIG BLOOD RED HEARTS */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 40px;
+    color: #b30000;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.9;
+}
+
+@keyframes floatUp {
+    to { transform: translateY(-100vh); }
+}
+
+/* CAKE */
+.cake { font-size:100px; }
+
+/* POPUP */
+#popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    padding: 40px;
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.15);  /* transparent glass */
+    backdrop-filter: blur(15px);            /* glass effect */
+
+    color: #000;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+
+/* CONFETTI */
+.confetti {
+    position: fixed;
+    top: -10px;
+    border-radius: 50%;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+
+@keyframes fall {
+    to { transform: translateY(100vh); }
+}
+
+/* FIREWORK */
+@keyframes explode {
+    from { transform: scale(1); opacity:1; }
+    to { transform: scale(8); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+<h1>🎉 Hey My Cute Lovely Sister 💖</h1>
+
+<h2>Something Special is Waiting for You 😍</h2>
+
+<p>
+My Dear Bhutani, How are you? 🥰 <br>
+I hope you are doing great and staying happy & healthy 💕 <br><br>
+Do you wanna see something special? 😘
+</p>
+
+<button onclick="nextPage(2)">Click to Start</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+<h1 id="typingName" class="glowName"></h1>
+
+<h2>
+I wish to God that you always stay happy and your life is filled with endless joy ✨
+</h2>
+
+<p>
+You are one of the most precious people in my life 🥰  
+May your every dream come true and may you always keep smiling 😊  
+Stay blessed, stay happy forever 💕
+</p>
+
+<button onclick="nextPage(3)">See More Wishes</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+<h1>💌 Special Message</h1>
+
+<p>
+You mean so much to me, and I’m really lucky to have you in my life 💕 <br><br>
+No matter what happens, always keep smiling and shining 🌟 <br><br>
+May this year bring you everything you wish for 🎁 <br><br>
+Stay happy forever, my dear Bhutani 💖 <br><br>
+I am very thankful to God that you came into my life 🙏 <br><br>
+Today I have no words to express my feelings, but I just want to say —  
+whenever I see you, I can't describe how happy I feel 🥰 <br><br>
+Love you meri bahna 💖  
+Hasti rahna, muskurati rahna 😊 <br><br>
+And always remember, I am always here for you 🤗 <br><br>
+Love you again ❤️  
+Happiest Birthday to the world's most amazing, precious and beautiful meri bahna 🎂✨
+</p>
+
+<button onclick="nextPage(4)">Cut the Cake 🎂</button>
+</div>
+
+<!-- PAGE 4 -->
+<div id="page4" class="page">
+<h1>🎂 Time to Cut the Cake 🎂</h1>
+<div id="cake" class="cake">🎂</div>
+<h2>Make a Wish 🎉</h2>
+<button onclick="celebrate()">Celebrate 🎊</button>
+</div>
+
+<!-- POPUP -->
+<div id="popup">
+<h2 style="font-size:28px;">🎉 Happy Birthday 🎂</h2>
+
+<p style="font-size:18px; line-height:1.6;">
+Chupchap jaake ab bartan dho le 😜 <br>
+Aur thoda kaam bhi kar le meri cute si Bhutani 😂💖
+</p>
+
+<p style="margin-top:15px; font-weight:bold;">
+From Mr. Ankit Kumar 💖
+</p>
+<button onclick="closePopup()">Close</button>
+</div>
+
+<!-- AUDIO -->
+<audio id="bdaySound" src="birthday.mp3"></audio>
+<audio id="bgMusic" src="romantic.mp3" loop></audio>
+
+<script>
+
+// PAGE SWITCH
+let musicStarted = false;
+
+function nextPage(n){
+    document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+    document.getElementById("page"+n).classList.add("active");
+
+    // start music on first click
+    if(!musicStarted){
+        let music = document.getElementById("bgMusic");
+        music.volume = 0.5;
+        music.play().catch(()=>{});
+        musicStarted = true;
+    }
+}
+
+// bomb firework
+document.addEventListener("mousemove", (e) => {
+    if(Math.random() < 0.2){ // not too many
+        fireworkAt(e.clientX, e.clientY);
+    }
+});
+
+function fireworkAt(x,y){
+    for(let i=0;i<25;i++){
+let trail = document.createElement("div");
+
+trail.style.position = "fixed";
+trail.style.left = x + "px";
+trail.style.top = y + "px";
+trail.style.width = "4px";
+trail.style.height = "4px";
+trail.style.borderRadius = "50%";
+trail.style.background = `hsl(${Math.random()*360},100%,60%)`;
+trail.style.boxShadow = "0 0 10px white, 0 0 20px white";
+
+let angle = Math.random()*2*Math.PI;
+let distance = Math.random()*200 + 50;
+
+let dx = Math.cos(angle)*distance;
+let dy = Math.sin(angle)*distance;
+
+trail.animate([
+    { transform:"translate(0,0)", opacity:1 },
+    { transform:`translate(${dx}px,${dy}px)`, opacity:0 }
+], {
+    duration:1200,
+    easing:"ease-out"
+});
+
+document.body.appendChild(trail);
+setTimeout(()=>trail.remove(),1200);
+    }
+}
+// Shooting star
+function shootingStar(){
+    let star = document.createElement("div");
+    star.className = "shooting-star";
+
+    // start from random top position
+    star.style.left = Math.random() * window.innerWidth + "px";
+    star.style.top = Math.random() * window.innerHeight * 0.3 + "px";
+
+    document.body.appendChild(star);
+
+    setTimeout(() => star.remove(), 1200);
+}
+
+setInterval(() => {
+    shootingStar();
+}, 1800); // every 2 sec
+
+// Glow Name
+function typeName(){
+    let text = "🎂 Happyyyyyy Birthday My Lovely Sister 💖";
+    let i = 0;
+    let speed = 60;
+
+    function typing(){
+        if(i < text.length){
+            document.getElementById("typingName").innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typing, speed);
+        }
+    }
+
+    typing();
+}
+
+// run on load
+typeName();
+
+// BIG HEARTS
+setInterval(()=>{
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"%";
+    heart.style.fontSize=(10 + Math.random()*30)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+},200);
+
+// CONFETTI
+function confetti() {
+    let duration = 1000000; // 10 sec
+    let end = Date.now() + duration;
+
+    function createConfetti() {
+        if (Date.now() > end) return;
+
+        let c = document.createElement("div");
+        c.className = "confetti";
+
+        // random position
+        c.style.left = Math.random() * 100 + "%";
+
+        // random size
+        let size = Math.random() * 12 + 6;
+        c.style.width = size + "px";
+        c.style.height = size + "px";
+
+        // random color
+        c.style.background = `hsl(${Math.random()*360},100%,50%)`;
+
+        // random speed
+        c.style.animationDuration = (Math.random() * 2 + 2) + "s";
+
+        document.body.appendChild(c);
+
+        setTimeout(() => c.remove(), 4000);
+
+        requestAnimationFrame(createConfetti);
+    }
+
+    createConfetti();
+}
+// Star
+for(let i=0;i<100;i++){
+    let star = document.createElement("div");
+    star.className = "star";
+    star.style.left = Math.random()*100 + "%";
+    star.style.top = Math.random()*100 + "%";
+    document.querySelector(".stars").appendChild(star);
+}
+
+// FIREWORK
+function fireworkBomb() {
+    let x = Math.random() * window.innerWidth;
+    let y = Math.random() * window.innerHeight / 2;
+
+    for (let i = 0; i < 40; i++) {
+        let f = document.createElement("div");
+
+        f.style.position = "fixed";
+        f.style.left = x + "px";
+        f.style.top = y + "px";
+
+        f.style.width = "6px";
+        f.style.height = "6px";
+        f.style.borderRadius = "50%";
+        f.style.background = `hsl(${Math.random()*360},100%,50%)`;
+
+        let angle = Math.random() * 2 * Math.PI;
+        let distance = Math.random() * 150;
+
+        let dx = Math.cos(angle) * distance;
+        let dy = Math.sin(angle) * distance;
+
+        f.animate([
+            { transform: "translate(0,0)", opacity: 1 },
+            { transform: `translate(${dx}px, ${dy}px)`, opacity: 0 }
+        ], {
+            duration: 100000,
+            easing: "ease-out"
+        });
+
+        document.body.appendChild(f);
+        setTimeout(() => f.remove(), 100000);
+    }
+}
+
+// photos popping
+
+
+function showPhotos(){
+    let images = ["photo1.jpg","photo2.jpg","photo3.jpg"];
+
+    images.forEach((src,i)=>{
+        setTimeout(()=>{
+            let img = document.createElement("img");
+            img.src = src;
+            img.className = "photo";
+
+            // random position
+            img.style.left = Math.random()*80 + "%";
+            img.style.top = Math.random()*70 + "%";
+
+            // random tilt
+            img.style.transform = `rotate(${Math.random()*20 - 10}deg)`;
+
+            document.body.appendChild(img);
+
+            setTimeout(()=>img.remove(),5000);
+        }, i*700);
+    });
+}
+
+// sky fireworks show
+function skyFireworks(){
+    let duration = 6000; // 6 seconds show
+    let end = Date.now() + duration;
+
+    function launch(){
+        if(Date.now() > end) return;
+
+        let x = Math.random() * window.innerWidth;
+        let y = Math.random() * window.innerHeight * 0.6;
+
+        fireworkAt(x, y); // reuse your bomb function
+
+        setTimeout(launch, 300);
+    }
+
+    launch();
+}
+// fireworks
+function fullscreenFireworks(){
+    let interval = setInterval(()=>{
+        fireworkBomb();
+    }, 300);
+
+    // stop after 6 sec
+    setTimeout(()=>clearInterval(interval),6000);
+}
+// Beat
+function beatEffect(){
+    document.body.classList.add("beat");
+}
+let music = document.getElementById("bgMusic");
+music.play();
+beatEffect();
+// CELEBRATE
+function celebrate(){
+    document.getElementById("popup").style.display="block";
+
+    document.getElementById("cake").innerHTML="🍰";
+
+    // confetti
+    confetti();
+
+    // fireworks
+    fullscreenFireworks();
+
+    // photos popping
+    showPhotos();
+
+        // 🎆 sky fireworks show
+    skyFireworks();
+
+    // sound
+    let sound=document.getElementById("bdaySound");
+    if(sound){
+        sound.currentTime=0;
+        sound.play().catch(()=>{});
+    }
+}
+
+// CLOSE
+function closePopup(){
+    document.getElementById("popup").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
